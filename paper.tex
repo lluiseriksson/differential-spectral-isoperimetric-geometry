@@ -37,7 +37,7 @@ We prove four self-contained, non-asymptotic theorems in differential geometry, 
 First, for any $C^3$ strictly convex closed plane curve of length $L$, enclosed area $A$, radius-of-curvature variance $\sigma_\rho^2$, and curvature-derivative energy $W_2 = \frac{1}{2\pi}\int_0^{2\pi} (\rho'(\theta))^2\,d\theta$, we establish the exact two-sided isoperimetric deficit sandwich $\frac{4\pi^2\sigma_\rho^4}{W_2 - \sigma_\rho^2} \le L^2 - 4\pi A \le \frac{4\pi^2}{m^2-1}\sigma_\rho^2$ (for $m$-fold rotational symmetry, $m \ge 2$). Both bounds are attained identically on pure $m$-harmonic ovals $h(\theta) = 1 + \varepsilon\cos(m\theta)$ ($0 < \varepsilon < (m^2-1)^{-1}$), sharpening Bonnesen's inequality $\pi^2(R-r)^2$ by the exact factor $(m^2-1)/2$ (e.g., $7.5\times$ at $m=4$ and $24.0\times$ at $m=7$).
 Second, for the weighted circle Laplacian $L_w u = -w^{-1}(w u')'$ governing meridional modes on surfaces of revolution, harmonic-mean arc-length reparametrization and phase-optimized first-harmonic Rayleigh testing yield $\max\bigl(\frac{w_{\min}}{w_{\max}}, (\frac{w_H}{w_{\max}})^2\bigr) \le \lambda_1(w) \le \min_{\phi}\frac{1-\operatorname{Re}(\hat w_2 e^{-2i\phi})}{1+\operatorname{Re}(\hat w_2 e^{-2i\phi})-2[\operatorname{Re}(\hat w_1 e^{-i\phi})]^2}$, tightening min-max bounds by $16.68\times$ (lower) and $116\times$--$180\times$ (upper) on pinched and warped cross-sections.
 Third, a single integration by parts yields closed-form two-sided geodesic-ball isoperimetric sandwiches $(d-\tanh^2 r)\coth r \le A_{-1}(r)/V_{-1}(r) \le d\coth r$ on $\mathbb{H}^d$ ($d \ge 2, r > 0$) and $d\cot r \le A_{+1}(r)/V_{+1}(r) \le (d+\tan^2 r)\cot r$ on $\mathbb{S}^d$ ($0 < r < \pi/2$), together with a two-line positive power-series proof that the hyperbolic floor strictly beats $\max(d/r, d-1)$ for all $d \ge 3$ and $r > 0$.
-Fourth, the same power-series monotonicity proves a sharp two-sided Liouville--Bessel sandwich for the first Dirichlet eigenvalue $\lambda_1(B_K^d(r))$ of geodesic balls in $\mathbb{H}^d$ and $\mathbb{S}^d$, collapsing to zero width at $d=3$, achieving $0.235\%$ width on $B_{-1}^2(1)$ ($24.4\times$ tighter than McKean's floor), and bracketing the exact spherical hemisphere eigenvalue $\lambda_1 = d$.
+Fourth, the same power-series monotonicity yields a direct Liouville--Rayleigh proof (with exact $d=2$ Hardy boundary cancellation) of the two-sided Liouville--Bessel geodesic-ball Dirichlet eigenvalue sandwich of Borisov--Freitas~\cite{BorisovFreitas2017} on $\mathbb{H}^d$ and $\mathbb{S}^d$ together with its Cheng manifold comparison corollary, collapsing to zero width at $d=3$, achieving $0.235\%$ width on $B_{-1}^2(1)$ ($24.4\times$ tighter than McKean's floor), and bracketing the exact spherical hemisphere eigenvalue $\lambda_1 = d$.
 \end{abstract}
 
 \noindent\textbf{Keywords:} isoperimetric deficit; Bonnesen inequality; weighted Laplacian; hyperbolic geodesic balls; Bishop--Gromov comparison; Dirichlet eigenvalue; Liouville transformation; Bessel zeros.
@@ -47,7 +47,7 @@ Fourth, the same power-series monotonicity proves a sharp two-sided Liouville--B
 
 Classical geometric inequalities frequently trade quantitative sharpness for universal simplicity. In planar convex geometry, Bonnesen's inequality $L^2 - 4\pi A \ge \pi^2(R-r)^2$~\cite{Osserman1978} depends only on the extremal annulus width $R-r$ and underestimates the deficit of high-harmonic $m$-fold symmetric ovals by a factor $(m^2-1)/2$. On weighted circles and surfaces of revolution, the min-max comparison $\frac{w_{\min}}{w_{\max}} \le \lambda_1(w) \le \frac{w_{\max}}{w_{\min}}$ degrades catastrophically when a thin geometric neck creates a large contrast ratio $\kappa_w = w_{\max}/w_{\min}$. In constant-curvature space forms $\mathbb{H}^d$ and $\mathbb{S}^d$, exact geodesic-ball volumes $V_K(r)$ and radial Dirichlet eigenvalues $\lambda_1(B_K^d(r))$ are given by transcendental integrals and Legendre/conical functions~\cite{Chavel1984}, whereas standard textbook bounds (Euclidean $d/r$, Cheeger $d-1$, and McKean's spectral floor $(d-1)^2/4$~\cite{McKean1970}) leave wide non-asymptotic gaps.
 
-Sections~\ref{sec:planar}--\ref{sec:spectrum} establish four elementary, self-contained theorems closing these gaps. Notably, a single two-line positive power-series inequality ($u(\cosh u + 2) > 3\sinh u$) simultaneously proves that our hyperbolic ball isoperimetric floor beats $\max(d/r, d-1)$ for all $d \ge 3$ (Theorem~\ref{thm:spaceform_iso}) and that the Liouville potential difference $t^{-2} - \sinh^{-2} t$ is strictly decreasing, yielding our Liouville--Bessel eigenvalue sandwich (Theorem~\ref{thm:bessel}). Section~\ref{sec:experiments} reports deterministic numerical verification (Table~\ref{tab:summary}, Figures~\ref{fig:fig1}--\ref{fig:fig2}), and Section~\ref{sec:scope} delineates scope and natural generalizations.
+Sections~\ref{sec:planar}--\ref{sec:spectrum} establish four elementary, self-contained theorems closing these gaps. Notably, a single two-line positive power-series inequality ($u(\cosh u + 2) > 3\sinh u$) simultaneously proves that our hyperbolic ball isoperimetric floor beats $\max(d/r, d-1)$ for all $d \ge 3$ (Theorem~\ref{thm:spaceform_iso}) and that the Liouville potential difference $t^{-2} - \sinh^{-2} t$ is strictly decreasing, giving a direct Rayleigh-quotient proof (and Cheng manifold corollary) of the two-sided space-form ball eigenvalue bounds of Borisov and Freitas~\cite[Thm.~3.3]{BorisovFreitas2017} (Theorem~\ref{thm:bessel}). Section~\ref{sec:experiments} reports deterministic numerical verification (Table~\ref{tab:summary}, Figures~\ref{fig:fig1}--\ref{fig:fig2}), and Section~\ref{sec:scope} delineates scope and natural generalizations.
 
 \section{Curvature-Variance and Derivative-Energy Planar Isoperimetric Sandwich}
 \label{sec:planar}
@@ -90,7 +90,7 @@ Hence $W_2 - \sigma_\rho^2 = \frac{1}{2}\sum_{k=2}^\infty (k^2-1)^3 c_k^2 > 0$. 
   \le \left(\sum_{k=2}^\infty p_k\right)\left(\sum_{k=2}^\infty (k^2-1)^2 p_k\right)
   = \frac{D}{2\pi^2}\cdot 2(W_2 - \sigma_\rho^2),
 \]
-which rearranges to the lower bound in~\eqref{eq:planar_sandwich}. If $\gamma$ has $m$-fold rotational symmetry ($m \ge 2$), then $c_k = 0$ unless $m \mid k$, so every nonzero term satisfies $k^2-1 \ge m^2-1$ (trivially true for $m=2$ on all curves). Thus $2\sigma_\rho^2 \ge (m^2-1)\sum_{k\ge m}(k^2-1)c_k^2 = \frac{m^2-1}{2\pi^2}D$, proving the upper bound in~\eqref{eq:planar_sandwich}.
+which rearranges to the lower bound in~\eqref{eq:planar_sandwich}. If $\gamma$ has $m$-fold rotational symmetry ($m \ge 2$), then $c_k = 0$ for all $k \ge 2$ unless $m \mid k$ (the $k=1$ translation mode cancels identically in $\rho$), so every nonzero term in $D$ and $\sigma_\rho^2$ satisfies $k^2-1 \ge m^2-1$ (trivially true for $m=2$ on all curves). Thus $2\sigma_\rho^2 \ge (m^2-1)\sum_{k\ge m}(k^2-1)c_k^2 = \frac{m^2-1}{2\pi^2}D$, proving the upper bound in~\eqref{eq:planar_sandwich}.
 
 \emph{Part (b).} Equality in Cauchy--Schwarz holds iff $k^2-1$ is constant across all indices $k \ge 2$ with $c_k > 0$, i.e., a single harmonic $k$; the upper bound is attained iff $k = m$. For $h(\theta) = 1 + \varepsilon\cos(m\theta)$ with $0 < \varepsilon < (m^2-1)^{-1}$, the strictly convex curve admits a unique minimal concentric annulus (Bonnesen's minimal shell~\cite{Osserman1978}), whose center is therefore fixed under $m$-fold rotation and must lie at the origin. The squared radial distance from the origin to the curve point at normal angle $\theta$ is $r(\theta)^2 = h(\theta)^2 + h'(\theta)^2 = 1 + m^2\varepsilon^2 + 2\varepsilon c - (m^2-1)\varepsilon^2 c^2$, where $c := \cos(m\theta) \in [-1,1]$. Its derivative with respect to $c$ is $2\varepsilon\bigl(1 - (m^2-1)\varepsilon c\bigr) > 0$ everywhere on $[-1,1]$ precisely because $\varepsilon < (m^2-1)^{-1}$. Hence $r(\theta)$ attains its exact minimum $r = 1-\varepsilon$ at $c = -1$ and its exact maximum $R = 1+\varepsilon$ at $c = +1$, giving $R-r = 2\varepsilon$, $\pi^2(R-r)^2 = 4\pi^2\varepsilon^2$, and tightening ratio $\frac{2\pi^2(m^2-1)\varepsilon^2}{4\pi^2\varepsilon^2} = \frac{m^2-1}{2}$.
 \end{proof}
@@ -114,7 +114,7 @@ For every positive weight $w \in C^1(S^1)$ normalized to $\frac{1}{2\pi}\int_0^{
   \;\le\; \min_{\phi \in [0,\pi)} \frac{1 - \operatorname{Re}(\hat w_2 e^{-2i\phi})}{1 + \operatorname{Re}(\hat w_2 e^{-2i\phi}) - 2\bigl[\operatorname{Re}(\hat w_1 e^{-i\phi})\bigr]^2}.
   \label{eq:circle_sandwich}
 \end{equation}
-Both inequalities collapse to exact equality $\lambda_1(1) = 1$ when $w \equiv 1$. Moreover, the harmonic-resistance lower bound $(w_H/w_{\max})^2$ remains strictly bounded away from zero even when $w_{\min} \to 0^+$ along an arbitrarily deep narrow neck of vanishing measure.
+Both inequalities collapse to exact equality $\lambda_1(1) = 1$ when $w \equiv 1$. Moreover, the harmonic-resistance lower bound $(w_H/w_{\max})^2$ remains strictly bounded away from zero even when $w_{\min} \to 0^+$ along an arbitrarily deep narrow neck, provided $\int_0^{2\pi} w(\theta)^{-1}\,d\theta$ stays uniformly bounded (i.e., the neck width shrinks at least as fast as $w_{\min}$).
 \end{theorem}
 
 \begin{proof}
@@ -221,9 +221,9 @@ Let $\lambda_1(B_K^d(r))$ denote the first Dirichlet eigenvalue of the Laplace--
 \end{equation}
 and the dimension factor $c_d := \frac{(d-1)(d-3)}{4}$.
 
-\begin{theorem}[Sharp Two-Sided Liouville--Bessel Geodesic-Ball Eigenvalue Sandwich]
+\begin{theorem}[Liouville--Bessel Geodesic-Ball Eigenvalue Sandwich (cf.~\cite[Thm.~3.3]{BorisovFreitas2017}) and Cheng Corollary]
 \label{thm:bessel}
-Let $d \ge 2$ and $\Lambda_0(d, r) := \frac{j_{(d-2)/2,1}^2}{r^2}$.
+Let $d \ge 2$ and $\Lambda_0(d, r) := \frac{j_{(d-2)/2,1}^2}{r^2}$. Parts~(a)--(b) recover the two-sided space-form geodesic-ball bounds of Borisov and Freitas~\cite[Thm.~3.3]{BorisovFreitas2017} via a direct Liouville--Rayleigh proof unified with Theorem~\ref{thm:spaceform_iso}, and Part~(c) lifts them to general Riemannian manifolds:
 \begin{enumerate}
   \item[(a)] \textbf{Hyperbolic geodesic balls ($K = -1$, all $r > 0$).} Setting
   \[
@@ -251,7 +251,7 @@ Let $d \ge 2$ and $\Lambda_0(d, r) := \frac{j_{(d-2)/2,1}^2}{r^2}$.
     \label{eq:sph_bessel}
   \end{equation}
   with $B_+^{(1)} \le B_+^{(2)}$ for $d \ge 4$, $B_+^{(2)} \le B_+^{(1)}$ for $d = 2$, and exact equality $\lambda_1(B_{+1}^3(r)) = \frac{\pi^2}{r^2} - 1$ at $d = 3$.
-  \item[(c)] \textbf{Cheng eigenvalue comparison corollary.} On any complete $d$-manifold $(M^d, g)$ with $\Ric_M \ge (d-1)K g$ ($K \in \{-1, +1\}$, writing $\sigma \in \{-, +\}$ for the sign of $K$), Cheng's comparison theorem~\cite{Cheng1975} yields $\lambda_1(B_M(p,r)) \le \max\bigl(B_\sigma^{(1)}(d,r), B_\sigma^{(2)}(d,r)\bigr)$ (for $r < \pi$ if $K=+1$). On a Cartan--Hadamard manifold with sectional curvature $\le -1$, $\lambda_1(B_M(p,r)) \ge \min\bigl(B_-^{(1)}(d,r), B_-^{(2)}(d,r)\bigr)$.
+  \item[(c)] \textbf{Cheng eigenvalue comparison corollary.} On any complete $d$-manifold $(M^d, g)$ with $\Ric_M \ge (d-1)K g$ ($K \in \{-1, +1\}$, writing $\sigma \in \{-, +\}$ for the sign of $K$), for every $p \in M$ and every $r > 0$ ($r < \pi$ if $K=+1$) such that $B_M(p,r) \neq M$ (non-empty boundary $\partial B_M(p,r)$), Cheng's comparison theorem~\cite{Cheng1975} yields $\lambda_1(B_M(p,r)) \le \max\bigl(B_\sigma^{(1)}(d,r), B_\sigma^{(2)}(d,r)\bigr)$. On a Cartan--Hadamard manifold with sectional curvature $\le -1$, $\lambda_1(B_M(p,r)) \ge \min\bigl(B_-^{(1)}(d,r), B_-^{(2)}(d,r)\bigr)$ for all $r > 0$.
 \end{enumerate}
 \end{theorem}
 
@@ -292,7 +292,7 @@ All four theorems were verified in a deterministic Python suite (\texttt{SEED = 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig2_spaceform_isoperimetric_and_spectrum.pdf}
-  \caption{(a) Hyperbolic geodesic-ball isoperimetric ratio $A_{-1}(r)/V_{-1}(r)$ in $\mathbb{H}^6$ versus Theorem~\ref{thm:spaceform_iso}'s closed-form sandwich and classical $\max(d/r, d-1)$. (b) First Dirichlet eigenvalue $\lambda_1(B_{-1}^4(r))$ on $\mathbb{H}^4$ versus Theorem~\ref{thm:bessel}'s Liouville--Bessel sandwich ($0.26\%$--$2.09\%$ relative width on $r \in [1, 2]$; $0.02\%$--$5.14\%$ across the plotted range $r \in [0.6, 3.2]$) and McKean's floor $(d-1)^2/4 = 2.25$.}
+  \caption{(a) Hyperbolic geodesic-ball isoperimetric ratio $A_{-1}(r)/V_{-1}(r)$ in $\mathbb{H}^6$ versus Theorem~\ref{thm:spaceform_iso}'s closed-form sandwich and classical $\max(d/r, d-1)$. (b) First Dirichlet eigenvalue $\lambda_1(B_{-1}^4(r))$ on $\mathbb{H}^4$ versus the Liouville--Bessel sandwich of Theorem~\ref{thm:bessel} ($0.26\%$--$2.09\%$ relative width on $r \in [1, 2]$; $0.04\%$--$5.14\%$ across the plotted range $r \in [0.6, 3.2]$) and McKean's floor $(d-1)^2/4 = 2.25$.}
   \label{fig:fig2}
 \end{figure}
 
@@ -304,7 +304,7 @@ All four theorems were verified in a deterministic Python suite (\texttt{SEED = 
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccc@{}}
 \toprule
-\textbf{Theorem / Setting} & \textbf{Benchmark Configuration} & \textbf{Classical Baseline} & \textbf{Our Sharp Bound} & \textbf{Tightening / Width} \\
+\textbf{Theorem / Setting} & \textbf{Benchmark Configuration} & \textbf{Classical Baseline} & \textbf{Two-Sided Enclosure} & \textbf{Tightening / Width} \\
 \midrule
 Thm.~\ref{thm:planar} (Planar Deficit) & $4$-harmonic oval ($\varepsilon = 0.05$) & $0.09870$ (Bonnesen) & $[0.74022,\, 0.74022]$ (exact) & $7.50\times$ (zero width) \\
 Thm.~\ref{thm:planar} (Planar Deficit) & $7$-harmonic oval ($\varepsilon = 1/64$) & $0.00964$ (Bonnesen) & $[0.23132,\, 0.23132]$ (exact) & $24.00\times$ (zero width) \\
