@@ -114,7 +114,7 @@ For every positive weight $w \in C^1(S^1)$ normalized to $\frac{1}{2\pi}\int_0^{
   \;\le\; \min_{\phi \in [0,\pi)} \frac{1 - \operatorname{Re}(\hat w_2 e^{-2i\phi})}{1 + \operatorname{Re}(\hat w_2 e^{-2i\phi}) - 2\bigl[\operatorname{Re}(\hat w_1 e^{-i\phi})\bigr]^2}.
   \label{eq:circle_sandwich}
 \end{equation}
-Both inequalities collapse to exact equality $\lambda_1(1) = 1$ when $w \equiv 1$. Moreover, the harmonic-resistance lower bound $(w_H/w_{\max})^2$ remains strictly bounded away from zero even when $w_{\min} \to 0^+$ along an arbitrarily deep narrow neck, provided $\int_0^{2\pi} w(\theta)^{-1}\,d\theta$ stays uniformly bounded (i.e., the neck width shrinks at least as fast as $w_{\min}$).
+Both inequalities collapse to exact equality $\lambda_1(1) = 1$ when $w \equiv 1$. Moreover, the harmonic-resistance lower bound $(w_H/w_{\max})^2$ remains strictly bounded away from zero even when $w_{\min} \to 0^+$ along an arbitrarily deep narrow neck, provided $w_{\max}$ and $\int_0^{2\pi} w(\theta)^{-1}\,d\theta$ stay uniformly bounded above (i.e., the neck width shrinks at least as fast as $w_{\min}$).
 \end{theorem}
 
 \begin{proof}
@@ -221,7 +221,7 @@ Let $\lambda_1(B_K^d(r))$ denote the first Dirichlet eigenvalue of the Laplace--
 \end{equation}
 and the dimension factor $c_d := \frac{(d-1)(d-3)}{4}$.
 
-\begin{theorem}[Liouville--Bessel Geodesic-Ball Eigenvalue Sandwich (cf.~\cite[Thm.~3.3]{BorisovFreitas2017}) and Cheng Corollary]
+\begin{theorem}[Liouville--Bessel Geodesic-Ball Eigenvalue Sandwich and Cheng Corollary]
 \label{thm:bessel}
 Let $d \ge 2$ and $\Lambda_0(d, r) := \frac{j_{(d-2)/2,1}^2}{r^2}$. Parts~(a)--(b) recover the two-sided space-form geodesic-ball bounds of Borisov and Freitas~\cite[Thm.~3.3]{BorisovFreitas2017} via a direct Liouville--Rayleigh proof unified with Theorem~\ref{thm:spaceform_iso}, and Part~(c) lifts them to general Riemannian manifolds:
 \begin{enumerate}
@@ -326,7 +326,7 @@ Thm.~\ref{thm:bessel} (Spherical Hemi.) & $B_{+1}^2(\pi/2)$ / $B_{+1}^3(\pi/2)$ 
 Each theorem operates within well-defined geometric boundaries:
 \begin{enumerate}
   \item \textbf{Regularity and multi-harmonic curves (Theorem~\ref{thm:planar}).} Theorem~\ref{thm:planar} requires $C^3$ strict convexity so $W_2 < \infty$; on polygons or curves with corner singularities, $W_2 = \infty$ and the lower bound degenerates to $0$, whereas Bonnesen's geometric bound remains positive.
-  \item \textbf{Broad vs.\ localized necks (Theorem~\ref{thm:circle}).} The harmonic-resistance lower bound $(w_H/w_{\max})^2$ excels when a small region of $S^1$ has tiny weight ($w_{\min} \ll w_H$); when a wide interval has small weight (such as the $\pi$-waist or warped torus in Table~\ref{tab:summary}), $w_H^2/w_{\max}^2$ can fall below $w_{\min}/w_{\max}$, which is why~\eqref{eq:circle_sandwich} takes their maximum.
+  \item \textbf{Broad vs.\ localized necks (Theorem~\ref{thm:circle}).} The harmonic-resistance lower bound $(w_H/w_{\max})^2$ excels when a small region of $S^1$ has tiny weight ($w_{\min} \ll w_H$); when a wide interval has small weight (such as the $\pi$-waist in Table~\ref{tab:summary} or the warped torus in Figure~\ref{fig:fig1}(b)), $w_H^2/w_{\max}^2$ can fall below $w_{\min}/w_{\max}$, which is why~\eqref{eq:circle_sandwich} takes their maximum.
   \item \textbf{Large-radius geodesic balls (Theorems~\ref{thm:spaceform_iso}--\ref{thm:bessel}).} Theorem~\ref{thm:spaceform_iso}(b) requires $r < \pi/2$ because $\cos r$ changes sign at the equator; for $r \in (\pi/2, \pi)$, $V_{+1}(r) > V_{+1}(\pi/2)$ gives immediate complementary bounds. In Theorem~\ref{thm:bessel}(a), for $d \ge 4$ and very large $r$ (e.g., $r > 7.66$ at $d=4$), $B_-^{(1)}(d,r)$ dips below McKean's floor $(d-1)^2/4$, so taking $\max\bigl(\frac{(d-1)^2}{4}, B_-^{(1)}(d,r)\bigr)$ is strictly optimal. In Theorem~\ref{thm:bessel}(b), as $r \uparrow \pi$, $g_+(r) \sim (\pi - r)^{-2}$ diverges and the lower bound can turn negative near the full sphere, whereas on hemispheres ($r = \pi/2$) the relative width remains $0\%$--$16.3\%$ for $2 \le d \le 6$ (and $0\%$ identically at $d = 3$ for all $r$).
 \end{enumerate}
 
