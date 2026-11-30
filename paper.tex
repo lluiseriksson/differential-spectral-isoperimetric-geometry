@@ -64,7 +64,7 @@ Let $A = \frac{1}{2}\int_0^{2\pi}\bigl(h(\theta)^2 - h'(\theta)^2\bigr)\,d\theta
 
 \begin{theorem}[Curvature-Variance and Derivative-Energy Isoperimetric Sandwich]
 \label{thm:planar}
-Let $\gamma \subset \mathbb{R}^2$ be a $C^3$ strictly convex closed curve that is not a circle (so $\sigma_\rho^2 > 0$ and $W_2 > \sigma_\rho^2$).
+Let $\gamma \subset \mathbb{R}^2$ be a $C^3$ strictly convex simple closed curve ($\rho(\theta) > 0$) that is not a circle (so $\sigma_\rho^2 > 0$ and $W_2 > \sigma_\rho^2$).
 \begin{enumerate}
   \item[(a)] \textbf{Universal two-sided deficit sandwich.} If $\gamma$ has $m$-fold rotational symmetry for an integer $m \ge 2$ (setting $m = 2$ for a general strictly convex curve without assumed symmetry), then
   \begin{equation}
@@ -92,13 +92,13 @@ Hence $W_2 - \sigma_\rho^2 = \frac{1}{2}\sum_{k=2}^\infty (k^2-1)^3 c_k^2 > 0$. 
 \]
 which rearranges to the lower bound in~\eqref{eq:planar_sandwich}. If $\gamma$ has $m$-fold rotational symmetry ($m \ge 2$), then $c_k = 0$ unless $m \mid k$, so every nonzero term satisfies $k^2-1 \ge m^2-1$ (trivially true for $m=2$ on all curves). Thus $2\sigma_\rho^2 \ge (m^2-1)\sum_{k\ge m}(k^2-1)c_k^2 = \frac{m^2-1}{2\pi^2}D$, proving the upper bound in~\eqref{eq:planar_sandwich}.
 
-\emph{Part (b).} Equality in Cauchy--Schwarz holds iff $k^2-1$ is constant across all indices $k \ge 2$ with $c_k > 0$, i.e., a single harmonic $k$; the upper bound is attained iff $k = m$. For $h(\theta) = 1 + \varepsilon\cos(m\theta)$ with $0 < \varepsilon < (m^2-1)^{-1}$, $m$-fold symmetry fixes the unique minimal concentric annulus center at the origin. The squared radial distance from the origin to the curve point at normal angle $\theta$ is $r(\theta)^2 = h(\theta)^2 + h'(\theta)^2 = 1 + m^2\varepsilon^2 + 2\varepsilon c - (m^2-1)\varepsilon^2 c^2$, where $c := \cos(m\theta) \in [-1,1]$. Its derivative with respect to $c$ is $2\varepsilon\bigl(1 - (m^2-1)\varepsilon c\bigr) > 0$ everywhere on $[-1,1]$ precisely because $\varepsilon < (m^2-1)^{-1}$. Hence $r(\theta)$ attains its exact minimum $r = 1-\varepsilon$ at $c = -1$ and its exact maximum $R = 1+\varepsilon$ at $c = +1$, giving $R-r = 2\varepsilon$, $\pi^2(R-r)^2 = 4\pi^2\varepsilon^2$, and tightening ratio $\frac{2\pi^2(m^2-1)\varepsilon^2}{4\pi^2\varepsilon^2} = \frac{m^2-1}{2}$.
+\emph{Part (b).} Equality in Cauchy--Schwarz holds iff $k^2-1$ is constant across all indices $k \ge 2$ with $c_k > 0$, i.e., a single harmonic $k$; the upper bound is attained iff $k = m$. For $h(\theta) = 1 + \varepsilon\cos(m\theta)$ with $0 < \varepsilon < (m^2-1)^{-1}$, the strictly convex curve admits a unique minimal concentric annulus (Bonnesen's minimal shell~\cite{Osserman1978}), whose center is therefore fixed under $m$-fold rotation and must lie at the origin. The squared radial distance from the origin to the curve point at normal angle $\theta$ is $r(\theta)^2 = h(\theta)^2 + h'(\theta)^2 = 1 + m^2\varepsilon^2 + 2\varepsilon c - (m^2-1)\varepsilon^2 c^2$, where $c := \cos(m\theta) \in [-1,1]$. Its derivative with respect to $c$ is $2\varepsilon\bigl(1 - (m^2-1)\varepsilon c\bigr) > 0$ everywhere on $[-1,1]$ precisely because $\varepsilon < (m^2-1)^{-1}$. Hence $r(\theta)$ attains its exact minimum $r = 1-\varepsilon$ at $c = -1$ and its exact maximum $R = 1+\varepsilon$ at $c = +1$, giving $R-r = 2\varepsilon$, $\pi^2(R-r)^2 = 4\pi^2\varepsilon^2$, and tightening ratio $\frac{2\pi^2(m^2-1)\varepsilon^2}{4\pi^2\varepsilon^2} = \frac{m^2-1}{2}$.
 \end{proof}
 
 \section{Harmonic-Resistance and Fourier-Rayleigh Eigenvalue Enclosure on Weighted Circles}
 \label{sec:circle}
 
-Let $w \in C^1(S^1)$ be a strictly positive $2\pi$-periodic weight normalized to unit average $\frac{1}{2\pi}\int_0^{2\pi} w(\theta)\,d\theta = 1$, with extrema $w_{\min} = \min w$, $w_{\max} = \max w$, contrast $\kappa_w := w_{\max}/w_{\min}$, harmonic mean $w_H := \bigl(\frac{1}{2\pi}\int_0^{2\pi} w(\theta)^{-1}d\theta\bigr)^{-1}$, and Fourier coefficients $\hat w_k := \frac{1}{2\pi}\int_0^{2\pi} w(\theta)e^{-ik\theta}d\theta$. The first nonzero eigenvalue of the weighted Laplacian $L_w u := -w^{-1}(w u')'$ on $S^1$ (which equals the lowest meridional eigenvalue of a warped surface of revolution $ds^2 = d\theta^2 + f(\theta)^2 d\phi^2$ with $w(\theta) \propto f(\theta)^{n-1}$) is given by the Rayleigh quotient
+Let $w \in C^1(S^1)$ be a strictly positive $2\pi$-periodic weight normalized to unit average $\frac{1}{2\pi}\int_0^{2\pi} w(\theta)\,d\theta = 1$, with extrema $w_{\min} = \min w$, $w_{\max} = \max w$, contrast $\kappa_w := w_{\max}/w_{\min}$, harmonic mean $w_H := \bigl(\frac{1}{2\pi}\int_0^{2\pi} w(\theta)^{-1}d\theta\bigr)^{-1}$, and Fourier coefficients $\hat w_k := \frac{1}{2\pi}\int_0^{2\pi} w(\theta)e^{-ik\theta}d\theta$. The first nonzero eigenvalue of the weighted Laplacian $L_w u := -w^{-1}(w u')'$ on $S^1$ (which equals the lowest meridional eigenvalue of a warped product $S^1 \times_f N^{d-1}$ with metric $ds^2 = d\theta^2 + f(\theta)^2 g_N$ and $w(\theta) \propto f(\theta)^{d-1}$) is given by the Rayleigh quotient
 \begin{equation}
   \lambda_1(w) = \inf\left\{\frac{\int_0^{2\pi} w(\theta) u'(\theta)^2\,d\theta}{\int_0^{2\pi} w(\theta) u(\theta)^2\,d\theta} \;:\; u \in H^1(S^1)\setminus\{0\},\;\int_0^{2\pi} w(\theta)u(\theta)\,d\theta = 0\right\}.
   \label{eq:rayleigh_circle}
@@ -133,7 +133,7 @@ Because $u$ has zero $w$-mean, shifting $u$ by the constant $\bar v$ cannot decr
 \]
 Applying Wirtinger's inequality $\int_0^{2\pi} v'(s)^2\,ds \ge \int_0^{2\pi} (v(s) - \bar v)^2\,ds$ to the $2\pi$-periodic zero-mean function $v - \bar v$ yields $\lambda_1(w) \ge \frac{w_H}{w_{\max}^2 / w_H} = (w_H/w_{\max})^2$.
 
-\emph{Upper bound.} For each $\phi \in [0,\pi)$, test~\eqref{eq:rayleigh_circle} with the non-constant zero-$w$-mean trial function $u_\phi(\theta) := \cos(\theta - \phi) - c_\phi$, where $c_\phi := \frac{1}{2\pi}\int_0^{2\pi} w(\theta)\cos(\theta-\phi)\,d\theta = \operatorname{Re}(\hat w_1 e^{-i\phi})$. Using $\sin^2\alpha = \frac{1-\cos 2\alpha}{2}$, $\cos^2\alpha = \frac{1+\cos 2\alpha}{2}$, and $\frac{1}{2\pi}\int_0^{2\pi} w\,d\theta = 1$,
+\emph{Upper bound.} For each $\phi \in [0,\pi)$, test~\eqref{eq:rayleigh_circle} with the non-constant zero-$w$-mean trial function $u_\phi(\theta) := \cos(\theta + \phi) - c_\phi$, where $c_\phi := \frac{1}{2\pi}\int_0^{2\pi} w(\theta)\cos(\theta+\phi)\,d\theta = \operatorname{Re}\bigl(\frac{1}{2\pi}\int_0^{2\pi} w(\theta)e^{-i(\theta+\phi)}d\theta\bigr) = \operatorname{Re}(\hat w_1 e^{-i\phi})$. Using $\sin^2\alpha = \frac{1-\cos 2\alpha}{2}$, $\cos^2\alpha = \frac{1+\cos 2\alpha}{2}$, and $\frac{1}{2\pi}\int_0^{2\pi} w\,d\theta = 1$,
 \[
   \frac{1}{2\pi}\int_0^{2\pi} w (u_\phi')^2\,d\theta = \frac{1 - \operatorname{Re}(\hat w_2 e^{-2i\phi})}{2}, \quad
   \frac{1}{2\pi}\int_0^{2\pi} w u_\phi^2\,d\theta = \frac{1 + \operatorname{Re}(\hat w_2 e^{-2i\phi})}{2} - c_\phi^2 > 0.
@@ -251,22 +251,23 @@ Let $d \ge 2$ and $\Lambda_0(d, r) := \frac{j_{(d-2)/2,1}^2}{r^2}$.
     \label{eq:sph_bessel}
   \end{equation}
   with $B_+^{(1)} \le B_+^{(2)}$ for $d \ge 4$, $B_+^{(2)} \le B_+^{(1)}$ for $d = 2$, and exact equality $\lambda_1(B_{+1}^3(r)) = \frac{\pi^2}{r^2} - 1$ at $d = 3$.
-  \item[(c)] \textbf{Cheng eigenvalue comparison corollary.} On any complete $d$-manifold $(M^d, g)$ with $\Ric_M \ge (d-1)K g$, Cheng's comparison theorem~\cite{Cheng1975} yields $\lambda_1(B_M(p,r)) \le \max(B_K^{(1)}(d,r), B_K^{(2)}(d,r))$ (for $r < \pi$ if $K=+1$). On a Cartan--Hadamard manifold with sectional curvature $\le -1$, $\lambda_1(B_M(p,r)) \ge \min(B_{-1}^{(1)}(d,r), B_{-1}^{(2)}(d,r))$.
+  \item[(c)] \textbf{Cheng eigenvalue comparison corollary.} On any complete $d$-manifold $(M^d, g)$ with $\Ric_M \ge (d-1)K g$ ($K \in \{-1, +1\}$, writing $\sigma \in \{-, +\}$ for the sign of $K$), Cheng's comparison theorem~\cite{Cheng1975} yields $\lambda_1(B_M(p,r)) \le \max\bigl(B_\sigma^{(1)}(d,r), B_\sigma^{(2)}(d,r)\bigr)$ (for $r < \pi$ if $K=+1$). On a Cartan--Hadamard manifold with sectional curvature $\le -1$, $\lambda_1(B_M(p,r)) \ge \min\bigl(B_-^{(1)}(d,r), B_-^{(2)}(d,r)\bigr)$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-By rotational symmetry and positivity of the ground state, $\lambda_1(B_K^d(r))$ is the lowest eigenvalue of the radial Sturm--Liouville operator $L_K u := -\sn_K(t)^{-(d-1)}(\sn_K(t)^{d-1} u')'$ on $(0, r)$ with $u(r) = 0$. Define the unitary Liouville transformation $v(t) := \sn_K(t)^{(d-1)/2} u(t)$ from $L^2((0,r), \sn_K(t)^{d-1}dt)$ onto $L^2((0,r), dt)$. Using $\sn_K''(t) = -K\sn_K(t)$ and $(\sn_K')^2 = 1 - K\sn_K^2$, direct computation gives
+By rotational symmetry and positivity of the ground state, $\lambda_1(B_K^d(r))$ is the lowest eigenvalue of the radial Sturm--Liouville operator $L_K u := -\sn_K(t)^{-(d-1)}(\sn_K(t)^{d-1} u')'$ on $(0, r)$ with $u(r) = 0$ (see~\cite{Chavel1984,Savo2009,BorisovFreitas2017} for spectral bounds and small-radius asymptotics on geodesic balls). For any smooth radial function $u \in C^\infty([0, r])$ with $u'(0) = 0$ and $u(r) = 0$, set $v(t) := \sn_K(t)^{(d-1)/2} u(t)$ and define the associated smooth Euclidean radial function $\tilde u(t) := t^{-(d-1)/2} v(t) = (\sn_K(t)/t)^{(d-1)/2} u(t)$, which satisfies $\tilde u(r) = 0$, $\tilde u'(0) = 0$, and the exact $L^2$ isometry $\int_0^r \sn_K(t)^{d-1} u(t)^2\,dt = \int_0^r v(t)^2\,dt = \int_0^r t^{d-1}\tilde u(t)^2\,dt$. Integrating by parts on $[\varepsilon, r]$ ($0 < \varepsilon < r$) using $\sn_K'' = -K\sn_K$ and $(\sn_K')^2 = 1 - K\sn_K^2$ yields
 \[
-  \sn_K(t)^{(d-1)/2} L_K\bigl(\sn_K(t)^{-(d-1)/2} v\bigr)
-  = -v''(t) + \left(\frac{c_d}{\sn_K(t)^2} - K\frac{(d-1)^2}{4}\right) v(t),
+  \int_\varepsilon^r \sn_K^{d-1}(u')^2\,dt - \int_\varepsilon^r t^{d-1}(\tilde u')^2\,dt
+  = \int_\varepsilon^r W_K(t)\,v(t)^2\,dt
+  + \frac{d-1}{2}\varepsilon^{d-2}\!\left(\frac{\varepsilon\sn_K'(\varepsilon)}{\sn_K(\varepsilon)} - 1\right)\tilde u(\varepsilon)^2,
 \]
-where the Euclidean ($K=0$) operator $H_0 v := -v'' + \frac{c_d}{t^2} v$ on $(0,r)$ with $v(r)=0$ has exact ground-state eigenvalue $\Lambda_0(d,r) = j_{(d-2)/2,1}^2/r^2$~\cite{Chavel1984}. Thus the transformed operator is $H_K = H_0 + W_K(t)$ with bounded smooth multiplicative perturbation
+where the multiplicative potential difference is
 \[
   W_{-1}(t) = \frac{(d-1)^2}{4} - c_d\, g_-(t), \qquad
   W_{+1}(t) = -\frac{(d-1)^2}{4} + c_d\, g_+(t) \qquad (t \in (0, r]).
 \]
-Because $W_K$ is bounded on $(0, r]$ ($r < \pi$ for $K=+1$), $H_K$ and $H_0$ share the exact same quadratic-form domain for every $d \ge 2$ (including $d = 2$), so Courant--Fischer min-max implies $\Lambda_0(d,r) + \inf_{t \in (0,r]} W_K(t) \le \lambda_1(B_K^d(r)) \le \Lambda_0(d,r) + \sup_{t \in (0,r]} W_K(t)$.
+Because $\frac{\varepsilon\sn_K'(\varepsilon)}{\sn_K(\varepsilon)} - 1 = -\frac{K}{3}\varepsilon^2 + O(\varepsilon^4)$, the boundary difference at $t = \varepsilon$ is $O(\varepsilon^d) \to 0$ as $\varepsilon \to 0^+$ for EVERY $d \ge 2$---including $d = 2$, where the individual critical Hardy boundary terms $\pm\frac{1}{2}u(0)^2$ cancel identically. Taking $\varepsilon \to 0^+$ and dividing by $\|v\|_{L^2}^2$, the exact Rayleigh quotient identity $\mathcal{R}_K(u) = \mathcal{R}_0(\tilde u) + \frac{\int_0^r W_K(t)v(t)^2 dt}{\int_0^r v(t)^2 dt}$ holds on the dense core of smooth radial Dirichlet functions (with $\inf \mathcal{R}_0(\tilde u) = \Lambda_0(d,r)$~\cite{Chavel1984}), immediately giving $\Lambda_0(d,r) + \inf_{(0,r]} W_K \le \lambda_1(B_K^d(r)) \le \Lambda_0(d,r) + \sup_{(0,r]} W_K$.
 
 It remains to verify monotonicity of $g_-$ and $g_+$, both of which have $\lim_{t\to 0^+} g_\pm(t) = 1/3$ by Taylor expansion ($\sinh t = t + t^3/6 + \cdots$, $\sin t = t - t^3/6 + \cdots$).
 \begin{itemize}
@@ -291,7 +292,7 @@ All four theorems were verified in a deterministic Python suite (\texttt{SEED = 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig2_spaceform_isoperimetric_and_spectrum.pdf}
-  \caption{(a) Hyperbolic geodesic-ball isoperimetric ratio $A_{-1}(r)/V_{-1}(r)$ in $\mathbb{H}^6$ versus Theorem~\ref{thm:spaceform_iso}'s closed-form sandwich and classical $\max(d/r, d-1)$. (b) First Dirichlet eigenvalue $\lambda_1(B_{-1}^4(r))$ on $\mathbb{H}^4$ versus Theorem~\ref{thm:bessel}'s Liouville--Bessel sandwich ($0.26\%$--$2.09\%$ relative width) and McKean's floor $(d-1)^2/4 = 2.25$.}
+  \caption{(a) Hyperbolic geodesic-ball isoperimetric ratio $A_{-1}(r)/V_{-1}(r)$ in $\mathbb{H}^6$ versus Theorem~\ref{thm:spaceform_iso}'s closed-form sandwich and classical $\max(d/r, d-1)$. (b) First Dirichlet eigenvalue $\lambda_1(B_{-1}^4(r))$ on $\mathbb{H}^4$ versus Theorem~\ref{thm:bessel}'s Liouville--Bessel sandwich ($0.26\%$--$2.09\%$ relative width on $r \in [1, 2]$; $0.02\%$--$5.14\%$ across the plotted range $r \in [0.6, 3.2]$) and McKean's floor $(d-1)^2/4 = 2.25$.}
   \label{fig:fig2}
 \end{figure}
 
@@ -307,7 +308,7 @@ All four theorems were verified in a deterministic Python suite (\texttt{SEED = 
 \midrule
 Thm.~\ref{thm:planar} (Planar Deficit) & $4$-harmonic oval ($\varepsilon = 0.05$) & $0.09870$ (Bonnesen) & $[0.74022,\, 0.74022]$ (exact) & $7.50\times$ (zero width) \\
 Thm.~\ref{thm:planar} (Planar Deficit) & $7$-harmonic oval ($\varepsilon = 1/64$) & $0.00964$ (Bonnesen) & $[0.23132,\, 0.23132]$ (exact) & $24.00\times$ (zero width) \\
-Thm.~\ref{thm:circle} (Weighted $S^1$) & Narrow neck ($\kappa_w = 100$) & $[0.0100,\, 100.0]$ (min-max) & $[0.1668,\, 0.8382]$ (exact $0.4610$) & $16.68\times$ lb / $119.3\times$ ub \\
+Thm.~\ref{thm:circle} (Weighted $S^1$) & Narrow neck ($\kappa_w = 100$) & $[0.0100,\, 100.0]$ (min-max) & $[0.1668,\, 0.8382]$ (exact $0.4326$) & $16.68\times$ lb / $119.3\times$ ub \\
 Thm.~\ref{thm:circle} (Weighted $S^1$) & $\pi$-waist ($\kappa_w = 36.6$) & $[0.0273,\, 36.60]$ (min-max) & $[0.0273,\, 0.2033]$ (exact $0.1098$) & $180.0\times$ ub \\
 Thm.~\ref{thm:spaceform_iso} (Hyperbolic $A/V$) & $B_{-1}^6(1.0)$ ($\max(6/r,5) = 6$) & $\ge 6.000$ (Eucl./Cheeger) & $[7.1166,\, 7.8782]$ (exact $7.2310$) & $1.186\times$ lb ($10.5\%$ width) \\
 Thm.~\ref{thm:spaceform_iso} (Hyperbolic $A/V$) & $B_{-1}^{10}(1.0)$ ($\max(10/r,9) = 10$) & $\ge 10.000$ (Eucl./Cheeger) & $[12.3688,\, 13.1304]$ (exact $12.4368$) & $1.237\times$ lb ($6.1\%$ width) \\
@@ -326,7 +327,7 @@ Each theorem operates within well-defined geometric boundaries:
 \begin{enumerate}
   \item \textbf{Regularity and multi-harmonic curves (Theorem~\ref{thm:planar}).} Theorem~\ref{thm:planar} requires $C^3$ strict convexity so $W_2 < \infty$; on polygons or curves with corner singularities, $W_2 = \infty$ and the lower bound degenerates to $0$, whereas Bonnesen's geometric bound remains positive.
   \item \textbf{Broad vs.\ localized necks (Theorem~\ref{thm:circle}).} The harmonic-resistance lower bound $(w_H/w_{\max})^2$ excels when a small region of $S^1$ has tiny weight ($w_{\min} \ll w_H$); when a wide interval has small weight (such as the $\pi$-waist or warped torus in Table~\ref{tab:summary}), $w_H^2/w_{\max}^2$ can fall below $w_{\min}/w_{\max}$, which is why~\eqref{eq:circle_sandwich} takes their maximum.
-  \item \textbf{Large-radius spherical balls (Theorems~\ref{thm:spaceform_iso}--\ref{thm:bessel}).} Theorem~\ref{thm:spaceform_iso}(b) requires $r < \pi/2$ because $\cos r$ changes sign at the equator; for $r \in (\pi/2, \pi)$, $V_{+1}(r) > V_{+1}(\pi/2)$ gives immediate complementary bounds. In Theorem~\ref{thm:bessel}(b), as $r \uparrow \pi$, $g_+(r) \sim (\pi - r)^{-2}$ diverges, so the upper/lower gap grows near the full sphere, whereas on hemispheres ($r = \pi/2$) the relative width remains $0\%$--$16.3\%$ for $2 \le d \le 6$ (and $0\%$ identically at $d = 3$ for all $r$).
+  \item \textbf{Large-radius geodesic balls (Theorems~\ref{thm:spaceform_iso}--\ref{thm:bessel}).} Theorem~\ref{thm:spaceform_iso}(b) requires $r < \pi/2$ because $\cos r$ changes sign at the equator; for $r \in (\pi/2, \pi)$, $V_{+1}(r) > V_{+1}(\pi/2)$ gives immediate complementary bounds. In Theorem~\ref{thm:bessel}(a), for $d \ge 4$ and very large $r$ (e.g., $r > 7.66$ at $d=4$), $B_-^{(1)}(d,r)$ dips below McKean's floor $(d-1)^2/4$, so taking $\max\bigl(\frac{(d-1)^2}{4}, B_-^{(1)}(d,r)\bigr)$ is strictly optimal. In Theorem~\ref{thm:bessel}(b), as $r \uparrow \pi$, $g_+(r) \sim (\pi - r)^{-2}$ diverges and the lower bound can turn negative near the full sphere, whereas on hemispheres ($r = \pi/2$) the relative width remains $0\%$--$16.3\%$ for $2 \le d \le 6$ (and $0\%$ identically at $d = 3$ for all $r$).
 \end{enumerate}
 
 \section*{Reproducibility and Code Availability}
@@ -334,6 +335,9 @@ The complete deterministic verification suite (Python suite, \texttt{pytest} tes
 \par\noindent\url{https://github.com/lluiseriksson/differential-spectral-isoperimetric-geometry}.
 
 \begin{thebibliography}{10}
+
+\bibitem{BorisovFreitas2017}
+D.~Borisov and P.~Freitas, ``The spectrum of geodesic balls on spherically symmetric manifolds,'' \emph{Communications in Analysis and Geometry}, vol.~25, no.~3, pp.~507--544, 2017.
 
 \bibitem{Chavel1984}
 I.~Chavel, \emph{Eigenvalues in Riemannian Geometry}, Pure and Applied Mathematics, vol.~115, Academic Press, Orlando, FL, 1984.
@@ -346,6 +350,9 @@ H.~P.~McKean, ``An upper bound to the spectrum of $\Delta$ on a manifold of nega
 
 \bibitem{Osserman1978}
 R.~Osserman, ``The isoperimetric inequality,'' \emph{Bulletin of the American Mathematical Society}, vol.~84, no.~6, pp.~1182--1238, 1978.
+
+\bibitem{Savo2009}
+A.~Savo, ``On the lowest eigenvalue of the Hodge Laplacian on compact, negatively curved domains,'' \emph{Annals of Global Analysis and Geometry}, vol.~35, no.~1, pp.~39--62, 2009.
 
 \end{thebibliography}
 

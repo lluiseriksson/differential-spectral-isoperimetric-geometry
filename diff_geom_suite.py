@@ -156,12 +156,10 @@ def verify_theorem_31() -> Dict[str, Any]:
     violations = 0
 
     # Named benchmark weights on S^1 (torus / revolution manifold cross-sections)
-    # 1. Narrow Gaussian neck dip: w(th) = 1 - 0.99 * exp(-40 * sin^2(th/2))
-    lam_neck, r_neck = weighted_circle_lambda1(lambda th: 1.0 - 0.99 * np.exp(-40.0 * (np.sin(0.5 * th) ** 2)))
-    # 2. pi-periodic pinched waist: w(th) = exp(1.8 * cos(2*th))
-    lam_waist, r_waist = weighted_circle_lambda1(lambda th: np.exp(1.8 * np.cos(2.0 * th)))
-    # 3. Asymmetric warped torus: w(th) = (1 + 0.85 * cos(th))^2
-    lam_torus, r_torus = weighted_circle_lambda1(lambda th: (1.0 + 0.85 * np.cos(th)) ** 2)
+    # Use M_modes=160 for 6-digit convergence even on the narrow Gaussian neck!
+    lam_neck, r_neck = weighted_circle_lambda1(lambda th: 1.0 - 0.99 * np.exp(-40.0 * (np.sin(0.5 * th) ** 2)), M_modes=160)
+    lam_waist, r_waist = weighted_circle_lambda1(lambda th: np.exp(1.8 * np.cos(2.0 * th)), M_modes=160)
+    lam_torus, r_torus = weighted_circle_lambda1(lambda th: (1.0 + 0.85 * np.cos(th)) ** 2, M_modes=160)
 
     for rec in (r_neck, r_waist, r_torus):
         if not (rec["lb_ours"] - 1e-10 <= rec["lam1_exact"] <= rec["ub_ours"] + 1e-10):

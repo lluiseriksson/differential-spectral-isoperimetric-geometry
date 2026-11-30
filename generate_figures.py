@@ -45,7 +45,8 @@ def make_figures() -> None:
     ax1.axhline(1.0, color="#B45309", lw=1.6, ls="--", label=r"Bonnesen baseline $\pi^2(R-r)^2 = 4\pi^2\varepsilon^2$")
     for m_pt in (2, 4, 7, 10):
         g_pt = 0.5 * (m_pt * m_pt - 1.0)
-        ax1.annotate(f"{g_pt:.1f}x", (m_pt, g_pt), textcoords="offset points", xytext=(-6, 7),
+        dx = -16 if m_pt == 7 else -8
+        ax1.annotate(f"{g_pt:.1f}x", (m_pt, g_pt), textcoords="offset points", xytext=(dx, 8),
                      fontsize=7.8, color="#0B5394", fontweight="bold")
     ax1.set_xlabel(r"Harmonic symmetry order $m$ of oval $h(\theta)=1+\varepsilon\cos(m\theta)$")
     ax1.set_ylabel(r"Lower-bound tightening ratio over Bonnesen")
