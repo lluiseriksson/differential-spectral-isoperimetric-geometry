@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\sn}{sn}
+
+\title{\textbf{Curvature-Variance Isoperimetric Sandwiches, Harmonic-Resistance Spectral Enclosures, and Closed-Form Space-Form Ball Inequalities}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove four self-contained, non-asymptotic theorems in differential geometry, spectral geometry, and isoperimetric analysis.
+First, for any $C^3$ strictly convex closed plane curve of length $L$, enclosed area $A$, radius-of-curvature variance $\sigma_\rho^2$, and curvature-derivative energy $W_2 = \frac{1}{2\pi}\int_0^{2\pi} (\rho'(\theta))^2\,d\theta$, we establish the exact two-sided isoperimetric deficit sandwich $\frac{4\pi^2\sigma_\rho^4}{W_2 - \sigma_\rho^2} \le L^2 - 4\pi A \le \frac{4\pi^2}{m^2-1}\sigma_\rho^2$ (for $m$-fold rotational symmetry, $m \ge 2$). Both bounds are attained identically on pure $m$-harmonic ovals $h(\theta) = 1 + \varepsilon\cos(m\theta)$ ($0 < \varepsilon < (m^2-1)^{-1}$), sharpening Bonnesen's inequality $\pi^2(R-r)^2$ by the exact factor $(m^2-1)/2$ (e.g., $7.5\times$ at $m=4$ and $24.0\times$ at $m=7$).
+Second, for the weighted circle Laplacian $L_w u = -w^{-1}(w u')'$ governing meridional modes on surfaces of revolution, harmonic-mean arc-length reparametrization and phase-optimized first-harmonic Rayleigh testing yield $\max\bigl(\frac{w_{\min}}{w_{\max}}, (\frac{w_H}{w_{\max}})^2\bigr) \le \lambda_1(w) \le \min_{\phi}\frac{1-\operatorname{Re}(\hat w_2 e^{-2i\phi})}{1+\operatorname{Re}(\hat w_2 e^{-2i\phi})-2[\operatorname{Re}(\hat w_1 e^{-i\phi})]^2}$, tightening min-max bounds by $16.68\times$ (lower) and $116\times$--$180\times$ (upper) on pinched and warped cross-sections.
+Third, a single integration by parts yields closed-form two-sided geodesic-ball isoperimetric sandwiches $(d-\tanh^2 r)\coth r \le A_{-1}(r)/V_{-1}(r) \le d\coth r$ on $\mathbb{H}^d$ ($d \ge 2, r > 0$) and $d\cot r \le A_{+1}(r)/V_{+1}(r) \le (d+\tan^2 r)\cot r$ on $\mathbb{S}^d$ ($0 < r < \pi/2$), together with a two-line positive power-series proof that the hyperbolic floor strictly beats $\max(d/r, d-1)$ for all $d \ge 3$ and $r > 0$.
+Fourth, the same power-series monotonicity proves a sharp two-sided Liouville--Bessel sandwich for the first Dirichlet eigenvalue $\lambda_1(B_K^d(r))$ of geodesic balls in $\mathbb{H}^d$ and $\mathbb{S}^d$, collapsing to zero width at $d=3$, achieving $0.235\%$ width on $B_{-1}^2(1)$ ($24.4\times$ tighter than McKean's floor), and bracketing the exact spherical hemisphere eigenvalue $\lambda_1 = d$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} isoperimetric deficit; Bonnesen inequality; weighted Laplacian; hyperbolic geodesic balls; Bishop--Gromov comparison; Dirichlet eigenvalue; Liouville transformation; Bessel zeros.
+
+\section{Introduction}
+\label{sec:intro}
+
+Classical geometric inequalities frequently trade quantitative sharpness for universal simplicity. In planar convex geometry, Bonnesen's inequality $L^2 - 4\pi A \ge \pi^2(R-r)^2$~\cite{Osserman1978} depends only on the extremal annulus width $R-r$ and underestimates the deficit of high-harmonic $m$-fold symmetric ovals by a factor $(m^2-1)/2$. On weighted circles and surfaces of revolution, the min-max comparison $\frac{w_{\min}}{w_{\max}} \le \lambda_1(w) \le \frac{w_{\max}}{w_{\min}}$ degrades catastrophically when a thin geometric neck creates a large contrast ratio $\kappa_w = w_{\max}/w_{\min}$. In constant-curvature space forms $\mathbb{H}^d$ and $\mathbb{S}^d$, exact geodesic-ball volumes $V_K(r)$ and radial Dirichlet eigenvalues $\lambda_1(B_K^d(r))$ are given by transcendental integrals and Legendre/conical functions~\cite{Chavel1984}, whereas standard textbook bounds (Euclidean $d/r$, Cheeger $d-1$, and McKean's spectral floor $(d-1)^2/4$~\cite{McKean1970}) leave wide non-asymptotic gaps.
+
+Sections~\ref{sec:planar}--\ref{sec:spectrum} establish four elementary, self-contained theorems closing these gaps. Notably, a single two-line positive power-series inequality ($u(\cosh u + 2) > 3\sinh u$) simultaneously proves that our hyperbolic ball isoperimetric floor beats $\max(d/r, d-1)$ for all $d \ge 3$ (Theorem~\ref{thm:spaceform_iso}) and that the Liouville potential difference $t^{-2} - \sinh^{-2} t$ is strictly decreasing, yielding our Liouville--Bessel eigenvalue sandwich (Theorem~\ref{thm:bessel}). Section~\ref{sec:experiments} reports deterministic numerical verification (Table~\ref{tab:summary}, Figures~\ref{fig:fig1}--\ref{fig:fig2}), and Section~\ref{sec:scope} delineates scope and natural generalizations.
+
+\section{Curvature-Variance and Derivative-Energy Planar Isoperimetric Sandwich}
+\label{sec:planar}
+
+Let $\gamma \subset \mathbb{R}^2$ be a $C^3$ strictly convex simple closed curve parametrized by outer unit normal angle $\theta \in [0, 2\pi)$ with support function $h(\theta)$ and strictly positive radius of curvature $\rho(\theta) := h(\theta) + h''(\theta) > 0$. The perimeter, mean radius of curvature, radius-of-curvature variance, and derivative energy are
+\begin{equation}
+  L = \int_0^{2\pi} \rho(\theta)\,d\theta, \quad
+  \bar\rho := \frac{L}{2\pi}, \quad
+  \sigma_\rho^2 := \frac{1}{2\pi}\int_0^{2\pi} (\rho(\theta) - \bar\rho)^2\,d\theta, \quad
+  W_2 := \frac{1}{2\pi}\int_0^{2\pi} (\rho'(\theta))^2\,d\theta.
+  \label{eq:planar_defs}
+\end{equation}
+Let $A = \frac{1}{2}\int_0^{2\pi}\bigl(h(\theta)^2 - h'(\theta)^2\bigr)\,d\theta$ denote the enclosed area and $D := L^2 - 4\pi A \ge 0$ the isoperimetric deficit~\cite{Osserman1978}.
+
+\begin{theorem}[Curvature-Variance and Derivative-Energy Isoperimetric Sandwich]
+\label{thm:planar}
+Let $\gamma \subset \mathbb{R}^2$ be a $C^3$ strictly convex closed curve that is not a circle (so $\sigma_\rho^2 > 0$ and $W_2 > \sigma_\rho^2$).
+\begin{enumerate}
+  \item[(a)] \textbf{Universal two-sided deficit sandwich.} If $\gamma$ has $m$-fold rotational symmetry for an integer $m \ge 2$ (setting $m = 2$ for a general strictly convex curve without assumed symmetry), then
+  \begin{equation}
+    \frac{4\pi^2 \sigma_\rho^4}{W_2 - \sigma_\rho^2}
+    \;\le\; L^2 - 4\pi A
+    \;\le\; \frac{4\pi^2}{m^2 - 1}\,\sigma_\rho^2.
+    \label{eq:planar_sandwich}
+  \end{equation}
+  \item[(b)] \textbf{Exact attainment and gain over Bonnesen's inequality.} Equality holds in the left inequality of~\eqref{eq:planar_sandwich} if and only if $\rho(\theta) - \bar\rho$ is a pure single harmonic of some order $k \ge 2$, and in both inequalities simultaneously if and only if $k = m$. In particular, for any pure $m$-harmonic oval $h(\theta) = 1 + \varepsilon\cos(m\theta)$ ($m \ge 2$, $0 < \varepsilon < (m^2-1)^{-1}$), its minimal concentric annulus has exact circumradius $R = 1 + \varepsilon$ and inradius $r = 1 - \varepsilon$, so~\eqref{eq:planar_sandwich} evaluates $L^2 - 4\pi A = 2\pi^2(m^2-1)\varepsilon^2$ identically and improves Bonnesen's floor $\pi^2(R-r)^2 = 4\pi^2\varepsilon^2$ by the exact factor $\frac{m^2-1}{2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Expand $h(\theta) = a_0 + \sum_{k=1}^\infty (a_k\cos k\theta + b_k\sin k\theta)$ in Fourier series and set $c_k^2 := a_k^2 + b_k^2$. Because $\rho(\theta) = h(\theta) + h''(\theta) = a_0 + \sum_{k=2}^\infty (1 - k^2)(a_k\cos k\theta + b_k\sin k\theta)$ (the $k=1$ translation mode cancels identically), Parseval's identity yields $L = 2\pi a_0$, $A = \pi a_0^2 - \frac{\pi}{2}\sum_{k=2}^\infty (k^2-1) c_k^2$, and therefore
+\[
+  D = L^2 - 4\pi A = 2\pi^2 \sum_{k=2}^\infty (k^2-1) c_k^2, \quad
+  \sigma_\rho^2 = \frac{1}{2}\sum_{k=2}^\infty (k^2-1)^2 c_k^2, \quad
+  W_2 = \frac{1}{2}\sum_{k=2}^\infty k^2(k^2-1)^2 c_k^2.
+\]
+Hence $W_2 - \sigma_\rho^2 = \frac{1}{2}\sum_{k=2}^\infty (k^2-1)^3 c_k^2 > 0$. Setting $p_k := (k^2-1)c_k^2 \ge 0$, the Cauchy--Schwarz inequality gives
+\[
+  (2\sigma_\rho^2)^2 = \left(\sum_{k=2}^\infty \sqrt{p_k}\cdot \sqrt{p_k}(k^2-1)\right)^2
+  \le \left(\sum_{k=2}^\infty p_k\right)\left(\sum_{k=2}^\infty (k^2-1)^2 p_k\right)
+  = \frac{D}{2\pi^2}\cdot 2(W_2 - \sigma_\rho^2),
+\]
+which rearranges to the lower bound in~\eqref{eq:planar_sandwich}. If $\gamma$ has $m$-fold rotational symmetry ($m \ge 2$), then $c_k = 0$ unless $m \mid k$, so every nonzero term satisfies $k^2-1 \ge m^2-1$ (trivially true for $m=2$ on all curves). Thus $2\sigma_\rho^2 \ge (m^2-1)\sum_{k\ge m}(k^2-1)c_k^2 = \frac{m^2-1}{2\pi^2}D$, proving the upper bound in~\eqref{eq:planar_sandwich}.
+
+\emph{Part (b).} Equality in Cauchy--Schwarz holds iff $k^2-1$ is constant across all indices $k \ge 2$ with $c_k > 0$, i.e., a single harmonic $k$; the upper bound is attained iff $k = m$. For $h(\theta) = 1 + \varepsilon\cos(m\theta)$ with $0 < \varepsilon < (m^2-1)^{-1}$, $m$-fold symmetry fixes the unique minimal concentric annulus center at the origin. The squared radial distance from the origin to the curve point at normal angle $\theta$ is $r(\theta)^2 = h(\theta)^2 + h'(\theta)^2 = 1 + m^2\varepsilon^2 + 2\varepsilon c - (m^2-1)\varepsilon^2 c^2$, where $c := \cos(m\theta) \in [-1,1]$. Its derivative with respect to $c$ is $2\varepsilon\bigl(1 - (m^2-1)\varepsilon c\bigr) > 0$ everywhere on $[-1,1]$ precisely because $\varepsilon < (m^2-1)^{-1}$. Hence $r(\theta)$ attains its exact minimum $r = 1-\varepsilon$ at $c = -1$ and its exact maximum $R = 1+\varepsilon$ at $c = +1$, giving $R-r = 2\varepsilon$, $\pi^2(R-r)^2 = 4\pi^2\varepsilon^2$, and tightening ratio $\frac{2\pi^2(m^2-1)\varepsilon^2}{4\pi^2\varepsilon^2} = \frac{m^2-1}{2}$.
+\end{proof}
+
+\section{Harmonic-Resistance and Fourier-Rayleigh Eigenvalue Enclosure on Weighted Circles}
+\label{sec:circle}
+
+Let $w \in C^1(S^1)$ be a strictly positive $2\pi$-periodic weight normalized to unit average $\frac{1}{2\pi}\int_0^{2\pi} w(\theta)\,d\theta = 1$, with extrema $w_{\min} = \min w$, $w_{\max} = \max w$, contrast $\kappa_w := w_{\max}/w_{\min}$, harmonic mean $w_H := \bigl(\frac{1}{2\pi}\int_0^{2\pi} w(\theta)^{-1}d\theta\bigr)^{-1}$, and Fourier coefficients $\hat w_k := \frac{1}{2\pi}\int_0^{2\pi} w(\theta)e^{-ik\theta}d\theta$. The first nonzero eigenvalue of the weighted Laplacian $L_w u := -w^{-1}(w u')'$ on $S^1$ (which equals the lowest meridional eigenvalue of a warped surface of revolution $ds^2 = d\theta^2 + f(\theta)^2 d\phi^2$ with $w(\theta) \propto f(\theta)^{n-1}$) is given by the Rayleigh quotient
+\begin{equation}
+  \lambda_1(w) = \inf\left\{\frac{\int_0^{2\pi} w(\theta) u'(\theta)^2\,d\theta}{\int_0^{2\pi} w(\theta) u(\theta)^2\,d\theta} \;:\; u \in H^1(S^1)\setminus\{0\},\;\int_0^{2\pi} w(\theta)u(\theta)\,d\theta = 0\right\}.
+  \label{eq:rayleigh_circle}
+\end{equation}
+The classical min-max comparison against $w \equiv 1$ gives only $\frac{w_{\min}}{w_{\max}} \le \lambda_1(w) \le \frac{w_{\max}}{w_{\min}}$.
+
+\begin{theorem}[Harmonic-Resistance and Fourier-Rayleigh Spectral Enclosure]
+\label{thm:circle}
+For every positive weight $w \in C^1(S^1)$ normalized to $\frac{1}{2\pi}\int_0^{2\pi} w(\theta)\,d\theta = 1$,
+\begin{equation}
+  \max\!\left(\frac{w_{\min}}{w_{\max}},\;\; \left(\frac{w_H}{w_{\max}}\right)^2\right)
+  \;\le\; \lambda_1(w)
+  \;\le\; \min_{\phi \in [0,\pi)} \frac{1 - \operatorname{Re}(\hat w_2 e^{-2i\phi})}{1 + \operatorname{Re}(\hat w_2 e^{-2i\phi}) - 2\bigl[\operatorname{Re}(\hat w_1 e^{-i\phi})\bigr]^2}.
+  \label{eq:circle_sandwich}
+\end{equation}
+Both inequalities collapse to exact equality $\lambda_1(1) = 1$ when $w \equiv 1$. Moreover, the harmonic-resistance lower bound $(w_H/w_{\max})^2$ remains strictly bounded away from zero even when $w_{\min} \to 0^+$ along an arbitrarily deep narrow neck of vanishing measure.
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound.} The first branch $\lambda_1(w) \ge w_{\min}/w_{\max}$ is standard min-max comparison against $\lambda_1(1) = 1$. For the second branch, define the strictly increasing harmonic-resistance coordinate $s(\theta) := w_H \int_0^\theta \frac{dt}{w(t)}$, which maps $[0, 2\pi]$ diffeomorphically onto $[0, 2\pi]$ with $\frac{ds}{d\theta} = \frac{w_H}{w(\theta)}$. Given any admissible $u \in H^1(S^1)$ with $\int_0^{2\pi} w u\,d\theta = 0$, write $v(s(\theta)) := u(\theta)$ and $\bar v := \frac{1}{2\pi}\int_0^{2\pi} v(s)\,ds$. By change of variables,
+\[
+  \int_0^{2\pi} w(\theta) u'(\theta)^2\,d\theta
+  = \int_0^{2\pi} w(\theta) v'(s)^2 \left(\frac{w_H}{w(\theta)}\right)^2 \frac{w(\theta)}{w_H}\,ds
+  = w_H \int_0^{2\pi} v'(s)^2\,ds.
+\]
+Because $u$ has zero $w$-mean, shifting $u$ by the constant $\bar v$ cannot decrease its $L^2(w)$ norm:
+\[
+  \int_0^{2\pi} w(\theta) u(\theta)^2\,d\theta
+  \le \int_0^{2\pi} w(\theta)\bigl(u(\theta) - \bar v\bigr)^2\,d\theta
+  = \int_0^{2\pi} \frac{w(\theta)^2}{w_H}\bigl(v(s) - \bar v\bigr)^2\,ds
+  \le \frac{w_{\max}^2}{w_H}\int_0^{2\pi} \bigl(v(s) - \bar v\bigr)^2\,ds.
+\]
+Applying Wirtinger's inequality $\int_0^{2\pi} v'(s)^2\,ds \ge \int_0^{2\pi} (v(s) - \bar v)^2\,ds$ to the $2\pi$-periodic zero-mean function $v - \bar v$ yields $\lambda_1(w) \ge \frac{w_H}{w_{\max}^2 / w_H} = (w_H/w_{\max})^2$.
+
+\emph{Upper bound.} For each $\phi \in [0,\pi)$, test~\eqref{eq:rayleigh_circle} with the non-constant zero-$w$-mean trial function $u_\phi(\theta) := \cos(\theta - \phi) - c_\phi$, where $c_\phi := \frac{1}{2\pi}\int_0^{2\pi} w(\theta)\cos(\theta-\phi)\,d\theta = \operatorname{Re}(\hat w_1 e^{-i\phi})$. Using $\sin^2\alpha = \frac{1-\cos 2\alpha}{2}$, $\cos^2\alpha = \frac{1+\cos 2\alpha}{2}$, and $\frac{1}{2\pi}\int_0^{2\pi} w\,d\theta = 1$,
+\[
+  \frac{1}{2\pi}\int_0^{2\pi} w (u_\phi')^2\,d\theta = \frac{1 - \operatorname{Re}(\hat w_2 e^{-2i\phi})}{2}, \quad
+  \frac{1}{2\pi}\int_0^{2\pi} w u_\phi^2\,d\theta = \frac{1 + \operatorname{Re}(\hat w_2 e^{-2i\phi})}{2} - c_\phi^2 > 0.
+\]
+Taking the ratio and minimizing over $\phi \in [0,\pi)$ gives the upper bound in~\eqref{eq:circle_sandwich}.
+\end{proof}
+
+\section{Closed-Form Geodesic-Ball Isoperimetric Enclosures in Space Forms}
+\label{sec:spaceform_iso}
+
+In the $d$-dimensional simply connected space form $\mathbb{M}_K^d$ of constant sectional curvature $K \in \{-1, +1\}$ ($d \ge 2$), the surface area $A_K(r)$ and volume $V_K(r)$ of a geodesic ball $B_K^d(r)$ of radius $r$ are $A_K(r) = \omega_{d-1}\sn_K(r)^{d-1}$ and $V_K(r) = \omega_{d-1}\int_0^r \sn_K(t)^{d-1}\,dt$, where $\sn_{-1}(t) = \sinh t$ ($r > 0$) and $\sn_{+1}(t) = \sin t$ ($0 < r < \pi$).
+
+\begin{theorem}[Closed-Form Space-Form Geodesic-Ball Isoperimetric Sandwiches]
+\label{thm:spaceform_iso}
+For every dimension $d \ge 2$:
+\begin{enumerate}
+  \item[(a)] \textbf{Hyperbolic geodesic balls ($K = -1$).} For every radius $r > 0$,
+  \begin{equation}
+    \bigl(d - \tanh^2 r\bigr)\coth r
+    \;\le\; \frac{A_{-1}(r)}{V_{-1}(r)}
+    \;\le\; d\coth r.
+    \label{eq:hyp_iso}
+  \end{equation}
+  Moreover, for every $d \ge 3$ and every $r > 0$, the lower bound strictly dominates both the Euclidean ratio $d/r$ and the hyperbolic Cheeger constant $d-1$:
+  \begin{equation}
+    \bigl(d - \tanh^2 r\bigr)\coth r \;>\; \max\!\left(\frac{d}{r},\;\; d - 1\right),
+    \label{eq:hyp_strict}
+  \end{equation}
+  while for $d = 2$ it satisfies $(2 - \tanh^2 r)\coth r > 1$ for all $r > 0$ (where the exact ratio is $\coth(r/2)$).
+  \item[(b)] \textbf{Spherical geodesic balls ($K = +1$).} For every radius $r \in (0, \pi/2)$,
+  \begin{equation}
+    d\cot r
+    \;\le\; \frac{A_{+1}(r)}{V_{+1}(r)}
+    \;\le\; \bigl(d + \tan^2 r\bigr)\cot r.
+    \label{eq:sph_iso}
+  \end{equation}
+  \item[(c)] \textbf{Bishop--Gromov comparison corollary.} If $(M^d, g)$ is a complete Riemannian manifold with $\Ric_M \ge (d-1)K g$, then for every $p \in M$ and almost every $r > 0$ ($r \in (0, \pi/2)$ when $K=+1$), $\frac{\Area(\partial B_M(p,r))}{\Vol(B_M(p,r))} \le d\coth r$ for $K = -1$ and $\le (d+\tan^2 r)\cot r$ for $K = +1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Writing $\sinh^{d-1} t = \frac{1}{\cosh t}\frac{d}{dt}\bigl(\frac{\sinh^d t}{d}\bigr)$ and integrating by parts on $[0, r]$ yields
+\[
+  \int_0^r \sinh^{d-1} t\,dt
+  = \frac{\sinh^d r}{d\cosh r} + \frac{1}{d}\int_0^r \sinh^{d-1} t\,\tanh^2 t\,dt.
+\]
+Since $0 \le \tanh^2 t \le \tanh^2 r$ on $[0, r]$, we obtain immediately
+\[
+  \frac{\sinh^d r}{d\cosh r}
+  \le \int_0^r \sinh^{d-1} t\,dt
+  \le \frac{\sinh^d r}{d\cosh r} + \frac{\tanh^2 r}{d}\int_0^r \sinh^{d-1} t\,dt.
+\]
+Moving the last term to the left gives $(1 - \frac{\tanh^2 r}{d})\int_0^r \sinh^{d-1}t\,dt \le \frac{\sinh^d r}{d\cosh r}$. Inverting both bounds and multiplying by $\sinh^{d-1} r$ proves~\eqref{eq:hyp_iso}.
+
+To prove~\eqref{eq:hyp_strict}, first observe that for all $d \ge 2$ and $r > 0$,
+\[
+  (d - \tanh^2 r)\coth r - (d-1) = (d-1)(\coth r - 1) + (\coth r - \tanh r) = (d-1)(\coth r - 1) + \frac{1}{\sinh r\cosh r} > 0.
+\]
+Next, for $d \ge 3$, comparing against $d/r$ reduces to $d(\coth r - \frac{1}{r}) > \tanh r$, for which it suffices to check $d = 3$: multiplying $3(\coth r - \frac{1}{r}) > \tanh r$ by $r\sinh r\cosh r > 0$ and setting $u := 2r > 0$ yields the equivalent inequality
+\begin{equation}
+  u(\cosh u + 2) - 3\sinh u
+  = \sum_{n=2}^\infty \frac{2n - 2}{(2n+1)!}\,u^{2n+1} > 0 \qquad \forall u > 0,
+  \label{eq:key_series}
+\end{equation}
+where the $n=0$ and $n=1$ Taylor coefficients vanish identically ($3 - 3 = 0$ and $\frac{1}{2} - \frac{3}{6} = 0$) and every term for $n \ge 2$ is strictly positive.
+
+\emph{Part (b).} For $r \in (0, \pi/2)$, $\cos t > 0$ on $[0, r]$ and the same integration by parts gives
+\[
+  \int_0^r \sin^{d-1} t\,dt
+  = \frac{\sin^d r}{d\cos r} - \frac{1}{d}\int_0^r \sin^{d-1} t\,\tan^2 t\,dt.
+\]
+Using $0 \le \tan^2 t \le \tan^2 r$ on $[0, r]$ gives $\frac{\sin^d r}{d\cos r} - \frac{\tan^2 r}{d}\int_0^r \sin^{d-1}t\,dt \le \int_0^r \sin^{d-1}t\,dt \le \frac{\sin^d r}{d\cos r}$, which rearranges directly to~\eqref{eq:sph_iso}.
+
+\emph{Part (c).} By the Bishop--Gromov volume comparison theorem~\cite{Chavel1984}, $r \mapsto \Vol(B_M(p,r))/V_K(r)$ is non-increasing, so $\Area(\partial B_M(p,r))/\Vol(B_M(p,r)) \le A_K(r)/V_K(r)$ for a.e.\ $r$; combining with the upper bounds of~(a)--(b) completes the proof.
+\end{proof}
+
+\section{Two-Sided Liouville--Bessel Geodesic-Ball Eigenvalue Sandwich}
+\label{sec:spectrum}
+
+Let $\lambda_1(B_K^d(r))$ denote the first Dirichlet eigenvalue of the Laplace--Beltrami operator $-\Delta_g$ on the geodesic ball $B_K^d(r) \subset \mathbb{M}_K^d$ ($d \ge 2$, $K \in \{-1, +1\}$), and let $j_{\nu,1}$ be the first positive zero of the Bessel function $J_\nu$ with $\nu := (d-2)/2$ (so $j_{(d-2)/2,1}^2/r^2$ is the exact first Dirichlet eigenvalue of the Euclidean ball $B_0^d(r)$, with $j_{1/2,1} = \pi$ at $d = 3$). Define the curvature-potential discrepancy functions
+\begin{equation}
+  g_-(r) := \frac{1}{r^2} - \frac{1}{\sinh^2 r} \quad (r > 0), \qquad
+  g_+(r) := \frac{1}{\sin^2 r} - \frac{1}{r^2} \quad (0 < r < \pi),
+  \label{eq:g_pm}
+\end{equation}
+and the dimension factor $c_d := \frac{(d-1)(d-3)}{4}$.
+
+\begin{theorem}[Sharp Two-Sided Liouville--Bessel Geodesic-Ball Eigenvalue Sandwich]
+\label{thm:bessel}
+Let $d \ge 2$ and $\Lambda_0(d, r) := \frac{j_{(d-2)/2,1}^2}{r^2}$.
+\begin{enumerate}
+  \item[(a)] \textbf{Hyperbolic geodesic balls ($K = -1$, all $r > 0$).} Setting
+  \[
+    B_-^{(1)}(d,r) := \frac{(d-1)^2}{4} + \Lambda_0(d,r) - \frac{c_d}{3}, \qquad
+    B_-^{(2)}(d,r) := \frac{(d-1)^2}{4} + \Lambda_0(d,r) - c_d\, g_-(r),
+  \]
+  the first Dirichlet eigenvalue satisfies
+  \begin{equation}
+    \min\!\bigl(B_-^{(1)}(d,r),\, B_-^{(2)}(d,r)\bigr)
+    \;\le\; \lambda_1\bigl(B_{-1}^d(r)\bigr)
+    \;\le\; \max\!\bigl(B_-^{(1)}(d,r),\, B_-^{(2)}(d,r)\bigr),
+    \label{eq:hyp_bessel}
+  \end{equation}
+  with $B_-^{(1)} \le B_-^{(2)}$ for $d \ge 4$, $B_-^{(2)} \le B_-^{(1)}$ for $d = 2$, and exact zero-width equality $\lambda_1(B_{-1}^3(r)) = 1 + \frac{\pi^2}{r^2}$ at $d = 3$.
+  \item[(b)] \textbf{Spherical geodesic balls ($K = +1$, all $0 < r < \pi$).} Setting
+  \[
+    B_+^{(1)}(d,r) := -\frac{(d-1)^2}{4} + \Lambda_0(d,r) + \frac{c_d}{3}, \qquad
+    B_+^{(2)}(d,r) := -\frac{(d-1)^2}{4} + \Lambda_0(d,r) + c_d\, g_+(r),
+  \]
+  the first Dirichlet eigenvalue satisfies
+  \begin{equation}
+    \min\!\bigl(B_+^{(1)}(d,r),\, B_+^{(2)}(d,r)\bigr)
+    \;\le\; \lambda_1\bigl(B_{+1}^d(r)\bigr)
+    \;\le\; \max\!\bigl(B_+^{(1)}(d,r),\, B_+^{(2)}(d,r)\bigr),
+    \label{eq:sph_bessel}
+  \end{equation}
+  with $B_+^{(1)} \le B_+^{(2)}$ for $d \ge 4$, $B_+^{(2)} \le B_+^{(1)}$ for $d = 2$, and exact equality $\lambda_1(B_{+1}^3(r)) = \frac{\pi^2}{r^2} - 1$ at $d = 3$.
+  \item[(c)] \textbf{Cheng eigenvalue comparison corollary.} On any complete $d$-manifold $(M^d, g)$ with $\Ric_M \ge (d-1)K g$, Cheng's comparison theorem~\cite{Cheng1975} yields $\lambda_1(B_M(p,r)) \le \max(B_K^{(1)}(d,r), B_K^{(2)}(d,r))$ (for $r < \pi$ if $K=+1$). On a Cartan--Hadamard manifold with sectional curvature $\le -1$, $\lambda_1(B_M(p,r)) \ge \min(B_{-1}^{(1)}(d,r), B_{-1}^{(2)}(d,r))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By rotational symmetry and positivity of the ground state, $\lambda_1(B_K^d(r))$ is the lowest eigenvalue of the radial Sturm--Liouville operator $L_K u := -\sn_K(t)^{-(d-1)}(\sn_K(t)^{d-1} u')'$ on $(0, r)$ with $u(r) = 0$. Define the unitary Liouville transformation $v(t) := \sn_K(t)^{(d-1)/2} u(t)$ from $L^2((0,r), \sn_K(t)^{d-1}dt)$ onto $L^2((0,r), dt)$. Using $\sn_K''(t) = -K\sn_K(t)$ and $(\sn_K')^2 = 1 - K\sn_K^2$, direct computation gives
+\[
+  \sn_K(t)^{(d-1)/2} L_K\bigl(\sn_K(t)^{-(d-1)/2} v\bigr)
+  = -v''(t) + \left(\frac{c_d}{\sn_K(t)^2} - K\frac{(d-1)^2}{4}\right) v(t),
+\]
+where the Euclidean ($K=0$) operator $H_0 v := -v'' + \frac{c_d}{t^2} v$ on $(0,r)$ with $v(r)=0$ has exact ground-state eigenvalue $\Lambda_0(d,r) = j_{(d-2)/2,1}^2/r^2$~\cite{Chavel1984}. Thus the transformed operator is $H_K = H_0 + W_K(t)$ with bounded smooth multiplicative perturbation
+\[
+  W_{-1}(t) = \frac{(d-1)^2}{4} - c_d\, g_-(t), \qquad
+  W_{+1}(t) = -\frac{(d-1)^2}{4} + c_d\, g_+(t) \qquad (t \in (0, r]).
+\]
+Because $W_K$ is bounded on $(0, r]$ ($r < \pi$ for $K=+1$), $H_K$ and $H_0$ share the exact same quadratic-form domain for every $d \ge 2$ (including $d = 2$), so Courant--Fischer min-max implies $\Lambda_0(d,r) + \inf_{t \in (0,r]} W_K(t) \le \lambda_1(B_K^d(r)) \le \Lambda_0(d,r) + \sup_{t \in (0,r]} W_K(t)$.
+
+It remains to verify monotonicity of $g_-$ and $g_+$, both of which have $\lim_{t\to 0^+} g_\pm(t) = 1/3$ by Taylor expansion ($\sinh t = t + t^3/6 + \cdots$, $\sin t = t - t^3/6 + \cdots$).
+\begin{itemize}
+  \item \emph{Monotonicity of $g_-$:} We have $g_-'(t) = \frac{2(t^3\cosh t - \sinh^3 t)}{t^3\sinh^3 t}$. Set $\psi_-(t) := 3\ln\frac{\sinh t}{t} - \ln\cosh t$ on $(0,\infty)$, so $\psi_-(0^+) = 0$ and $\psi_-'(t) = 3(\coth t - \frac{1}{t}) - \tanh t > 0$ by the exact positive power series~\eqref{eq:key_series} from Theorem~\ref{thm:spaceform_iso}. Thus $\psi_-(t) > 0 \implies \sinh^3 t > t^3\cosh t \implies g_-'(t) < 0$ everywhere on $(0,\infty)$, so $g_-(t) \in [g_-(r), 1/3)$ on $(0, r]$.
+  \item \emph{Monotonicity of $g_+$:} We have $g_+'(t) = \frac{2(\sin^3 t - t^3\cos t)}{t^3\sin^3 t}$. For $t \in [\pi/2, \pi)$, $\cos t \le 0 < \sin t$ makes $g_+'(t) > 0$ immediate. For $t \in (0, \pi/2)$, set $\psi_+(t) := 3\ln\frac{\sin t}{t} - \ln\cos t$ ($\psi_+(0^+) = 0$). Then $\psi_+'(t) = 3\cot t - \frac{3}{t} + \tan t = \frac{u(2+\cos u) - 3\sin u}{2 t\sin t\cos t}$ with $u = 2t \in (0,\pi)$. Differentiating $f(u) := u(2+\cos u) - 3\sin u$ gives $f'(u) = 2(1-\cos u) - u\sin u = 4\sin(u/2)\bigl(\sin(u/2) - \frac{u}{2}\cos(u/2)\bigr) > 0$ on $(0,\pi)$ (since $\tan x > x$ on $(0,\pi/2)$), so $f(u) > f(0) = 0 \implies \psi_+'(t) > 0 \implies \sin^3 t > t^3\cos t \implies g_+'(t) > 0$ on $(0,\pi)$, and $g_+(t) \in (1/3, g_+(r)]$ on $(0, r]$.
+\end{itemize}
+Substituting the resulting extrema of $W_K$ on $(0, r]$ establishes~\eqref{eq:hyp_bessel}--\eqref{eq:sph_bessel} (with $c_3 = 0$ giving exact equality at $d=3$). Part~(c) follows immediately from Cheng's comparison theorem~\cite{Cheng1975}.
+\end{proof}
+
+\section{Deterministic Numerical Verification and Benchmarks}
+\label{sec:experiments}
+
+All four theorems were verified in a deterministic Python suite (\texttt{SEED = 20261800}) passing four automated \texttt{pytest} modules with zero violations across $1{,}000$ random $C^3$ strictly convex multi-harmonic ovals, $100$ random periodic weights plus three named geometric benchmarks on $S^1$ (narrow neck $w(\theta) \propto 1 - 0.99 e^{-40\sin^2(\theta/2)}$, $\pi$-waist $w(\theta) \propto e^{1.8\cos 2\theta}$, warped torus $w(\theta) \propto (1+0.85\cos\theta)^2$), hyperbolic/spherical ball isoperimetric scans across $d \in \{2,3,4,6,10\}$, and radial Dirichlet finite-volume eigenvalues ($N=900$ cells) across $d \in \{2,3,4,5,6,8\}$. Figures~\ref{fig:fig1}--\ref{fig:fig2} and Table~\ref{tab:summary} summarize the results.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_isoperimetric_and_circle.pdf}
+  \caption{(a) Exact planar isoperimetric deficit tightening ratio $(m^2-1)/2$ of Theorem~\ref{thm:planar} over Bonnesen's $\pi^2(R-r)^2$ on pure $m$-harmonic ovals $h(\theta) = 1 + \varepsilon\cos(m\theta)$ ($1.5\times$ at $m=2$ up to $49.5\times$ at $m=10$). (b) Weighted $S^1$ eigenvalue enclosure (Theorem~\ref{thm:circle}) versus classical min-max bounds on three high-contrast geometric cross-sections ($\kappa_w = 36.6$--$152$), tightening upper bounds by $116\times$--$180\times$ and the narrow-neck lower bound by $16.68\times$.}
+  \label{fig:fig1}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_spaceform_isoperimetric_and_spectrum.pdf}
+  \caption{(a) Hyperbolic geodesic-ball isoperimetric ratio $A_{-1}(r)/V_{-1}(r)$ in $\mathbb{H}^6$ versus Theorem~\ref{thm:spaceform_iso}'s closed-form sandwich and classical $\max(d/r, d-1)$. (b) First Dirichlet eigenvalue $\lambda_1(B_{-1}^4(r))$ on $\mathbb{H}^4$ versus Theorem~\ref{thm:bessel}'s Liouville--Bessel sandwich ($0.26\%$--$2.09\%$ relative width) and McKean's floor $(d-1)^2/4 = 2.25$.}
+  \label{fig:fig2}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Quantitative comparison of Theorems~\ref{thm:planar}--\ref{thm:bessel} against classical baselines (\texttt{SEED = 20261800}; zero violations across all checks).}
+\label{tab:summary}
+\vspace{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Theorem / Setting} & \textbf{Benchmark Configuration} & \textbf{Classical Baseline} & \textbf{Our Sharp Bound} & \textbf{Tightening / Width} \\
+\midrule
+Thm.~\ref{thm:planar} (Planar Deficit) & $4$-harmonic oval ($\varepsilon = 0.05$) & $0.09870$ (Bonnesen) & $[0.74022,\, 0.74022]$ (exact) & $7.50\times$ (zero width) \\
+Thm.~\ref{thm:planar} (Planar Deficit) & $7$-harmonic oval ($\varepsilon = 1/64$) & $0.00964$ (Bonnesen) & $[0.23132,\, 0.23132]$ (exact) & $24.00\times$ (zero width) \\
+Thm.~\ref{thm:circle} (Weighted $S^1$) & Narrow neck ($\kappa_w = 100$) & $[0.0100,\, 100.0]$ (min-max) & $[0.1668,\, 0.8382]$ (exact $0.4610$) & $16.68\times$ lb / $119.3\times$ ub \\
+Thm.~\ref{thm:circle} (Weighted $S^1$) & $\pi$-waist ($\kappa_w = 36.6$) & $[0.0273,\, 36.60]$ (min-max) & $[0.0273,\, 0.2033]$ (exact $0.1098$) & $180.0\times$ ub \\
+Thm.~\ref{thm:spaceform_iso} (Hyperbolic $A/V$) & $B_{-1}^6(1.0)$ ($\max(6/r,5) = 6$) & $\ge 6.000$ (Eucl./Cheeger) & $[7.1166,\, 7.8782]$ (exact $7.2310$) & $1.186\times$ lb ($10.5\%$ width) \\
+Thm.~\ref{thm:spaceform_iso} (Hyperbolic $A/V$) & $B_{-1}^{10}(1.0)$ ($\max(10/r,9) = 10$) & $\ge 10.000$ (Eucl./Cheeger) & $[12.3688,\, 13.1304]$ (exact $12.4368$) & $1.237\times$ lb ($6.1\%$ width) \\
+Thm.~\ref{thm:bessel} (Hyperbolic $\lambda_1$) & $B_{-1}^2(1.0)$ (McKean $= 0.25$) & $\ge 0.2500$ (McKean) & $[6.1022,\, 6.1165]$ (num.\ $6.1131$) & $24.41\times$ lb ($0.235\%$ width) \\
+Thm.~\ref{thm:bessel} (Hyperbolic $\lambda_1$) & $B_{-1}^4(2.0)$ (McKean $= 2.25$) & $\ge 2.2500$ (McKean) & $[5.6705,\, 5.7900]$ (num.\ $5.7227$) & $2.52\times$ lb ($2.09\%$ width) \\
+Thm.~\ref{thm:bessel} (Spherical Hemi.) & $B_{+1}^2(\pi/2)$ / $B_{+1}^3(\pi/2)$ & Exact $\lambda_1 = 2$ / $3$ & $[1.9452,\, 2.0105]$ / $[3.0,\, 3.0]$ & $3.27\%$ / $0.00\%$ width \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Scope, Limitations, and Concluding Remarks}
+\label{sec:scope}
+
+Each theorem operates within well-defined geometric boundaries:
+\begin{enumerate}
+  \item \textbf{Regularity and multi-harmonic curves (Theorem~\ref{thm:planar}).} Theorem~\ref{thm:planar} requires $C^3$ strict convexity so $W_2 < \infty$; on polygons or curves with corner singularities, $W_2 = \infty$ and the lower bound degenerates to $0$, whereas Bonnesen's geometric bound remains positive.
+  \item \textbf{Broad vs.\ localized necks (Theorem~\ref{thm:circle}).} The harmonic-resistance lower bound $(w_H/w_{\max})^2$ excels when a small region of $S^1$ has tiny weight ($w_{\min} \ll w_H$); when a wide interval has small weight (such as the $\pi$-waist or warped torus in Table~\ref{tab:summary}), $w_H^2/w_{\max}^2$ can fall below $w_{\min}/w_{\max}$, which is why~\eqref{eq:circle_sandwich} takes their maximum.
+  \item \textbf{Large-radius spherical balls (Theorems~\ref{thm:spaceform_iso}--\ref{thm:bessel}).} Theorem~\ref{thm:spaceform_iso}(b) requires $r < \pi/2$ because $\cos r$ changes sign at the equator; for $r \in (\pi/2, \pi)$, $V_{+1}(r) > V_{+1}(\pi/2)$ gives immediate complementary bounds. In Theorem~\ref{thm:bessel}(b), as $r \uparrow \pi$, $g_+(r) \sim (\pi - r)^{-2}$ diverges, so the upper/lower gap grows near the full sphere, whereas on hemispheres ($r = \pi/2$) the relative width remains $0\%$--$16.3\%$ for $2 \le d \le 6$ (and $0\%$ identically at $d = 3$ for all $r$).
+\end{enumerate}
+
+\section*{Reproducibility and Code Availability}
+The complete deterministic verification suite (Python suite, \texttt{pytest} tests, figure scripts, and \texttt{results.json}) is publicly available under the MIT License at:
+\par\noindent\url{https://github.com/lluiseriksson/differential-spectral-isoperimetric-geometry}.
+
+\begin{thebibliography}{10}
+
+\bibitem{Chavel1984}
+I.~Chavel, \emph{Eigenvalues in Riemannian Geometry}, Pure and Applied Mathematics, vol.~115, Academic Press, Orlando, FL, 1984.
+
+\bibitem{Cheng1975}
+S.-Y.~Cheng, ``Eigenvalue comparison theorems and its geometric applications,'' \emph{Mathematische Zeitschrift}, vol.~143, pp.~289--297, 1975.
+
+\bibitem{McKean1970}
+H.~P.~McKean, ``An upper bound to the spectrum of $\Delta$ on a manifold of negative curvature,'' \emph{Journal of Differential Geometry}, vol.~4, no.~3, pp.~359--366, 1970.
+
+\bibitem{Osserman1978}
+R.~Osserman, ``The isoperimetric inequality,'' \emph{Bulletin of the American Mathematical Society}, vol.~84, no.~6, pp.~1182--1238, 1978.
+
+\end{thebibliography}
+
+\end{document}
